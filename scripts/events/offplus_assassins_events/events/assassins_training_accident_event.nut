@@ -22,14 +22,14 @@ assassins_training_accident_event <- inherit("scripts/events/event", {
 			function start(_event) {
 				local brothers = World.getPlayerRoster().getAll();
 				local specialty_candidates = [];
-				foreach ( bro in brothers ) {
+				foreach (bro in brothers) {
 					if (bro.getSkills().hasSkill("effects.assassin_specialty_01") || bro.getSkills().hasSkill("effects.assassin_specialty_02") || bro.getSkills().hasSkill("effects.assassin_specialty_03") || bro.getSkills().hasSkill("effects.assassin_specialty_04") || bro.getSkills().hasSkill("effects.assassin_specialty_05"))
 						specialty_candidates.push(bro);
 				}
 
 				local injuredCount = 0;
-				foreach ( i, bro in specialty_candidates) {
-					if ((injuredCount < 1 && i == specialty_candidates.len() - 1) || Math.rand(1, 100) <= 25 - (bro.getLevel() - 6)) {
+				foreach (i, bro in specialty_candidates) {
+					if ((injuredCount < 1 && i == specialty_candidates.len() - 1) || Math.rand(1, 100) <= 25 - (bro.getLevel() - 6) - (bro.getBackground().getID() == "background.assassin" || bro.getBackground().getID() == "background.assassin_southern") ? 5 : 0) {
 						injuredCount++;
 						local effect = new("scripts/skills/effects_world/exhausted_effect");
 						bro.getSkills().add(effect);
@@ -51,6 +51,9 @@ assassins_training_accident_event <- inherit("scripts/events/event", {
 			return;
 
 		if (World.Assets.getOrigin().getID() != "scenario.southern_assassins")
+			return;
+
+		if (World.getTime().Days < 20)
 			return;
 
 		local brothers = World.getPlayerRoster().getAll();

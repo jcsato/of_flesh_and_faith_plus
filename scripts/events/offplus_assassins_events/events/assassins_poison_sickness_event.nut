@@ -22,14 +22,14 @@ assassins_poison_sickness_event <- inherit("scripts/events/event", {
 			function start(_event) {
 				local brothers = World.getPlayerRoster().getAll();
 				local poison_candidates = [];
-				foreach ( bro in brothers ) {
+				foreach (bro in brothers) {
 					if (bro.getSkills().hasSkill("effects.assassin_poison_01") || bro.getSkills().hasSkill("effects.assassin_poison_02") || bro.getSkills().hasSkill("effects.assassin_poison_03") || bro.getSkills().hasSkill("effects.assassin_poison_04") || bro.getSkills().hasSkill("effects.assassin_poison_05"))
 						poison_candidates.push(bro);
 				}
 
 				local sickCount = 0;
-				foreach ( i, bro in poison_candidates) {
-					if ((sickCount < 1 && i == poison_candidates.len() - 1) || Math.rand(1, 100) <= 20 - (bro.getLevel() - 3)) {
+				foreach (i, bro in poison_candidates) {
+					if ((sickCount < 1 && i == poison_candidates.len() - 1) || Math.rand(1, 100) <= 20 - (bro.getLevel() - 3) - (bro.getBackground().getID() == "background.assassin" || bro.getBackground().getID() == "background.assassin_southern") ? 5 : 0) {
 						sickCount++;
 						local effect = new("scripts/skills/injury/sickness_injury");
 						bro.getSkills().add(effect);
@@ -45,6 +45,9 @@ assassins_poison_sickness_event <- inherit("scripts/events/event", {
 			return;
 
 		if (World.Assets.getOrigin().getID() != "scenario.southern_assassins")
+			return;
+
+		if (World.getTime().Days < 20)
 			return;
 
 		local brothers = World.getPlayerRoster().getAll();

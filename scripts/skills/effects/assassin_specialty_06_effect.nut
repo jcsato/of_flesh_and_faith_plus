@@ -33,9 +33,11 @@ assassin_specialty_06_effect <- inherit("scripts/skills/skill", {
 	function onAnySkillUsed(_skill, _targetEntity, _properties) {
 		local actor = getContainer().getActor();
 
-		if (_skill.isAttack() && _targetEntity != null && _targetEntity.getID() != getContainer().getActor().getID() && _targetEntity.getFaction() == getContainer().getActor().getFaction()) {
-			_properties.MeleeSkillMult *= 0.0;
-			_properties.RangedSkillMult *= 0.0;
+		if (_skill.isAttack() && _targetEntity != null && _targetEntity.getID() != getContainer().getActor().getID()) {
+			if (_targetEntity.getFaction() == getContainer().getActor().getFaction()) {
+				_properties.MeleeSkillMult *= 0.0;
+				_properties.RangedSkillMult *= 0.0;
+			}
 
 			local dist = actor.getTile().getDistanceTo(_targetEntity.getTile());
 
